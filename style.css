@@ -1,0 +1,317 @@
+:root {
+  --bg: #0d0d0c;
+  --bg-raised: #161615;
+  --text: #f4f2ec;
+  --text-dim: #9a9890;
+  --accent: #ff5a36;
+  --line: #2a2a28;
+  --serif: 'Fraunces', serif;
+  --sans: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.6;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8vw 6vw;
+  border-bottom: 1px solid var(--line);
+}
+
+.kicker {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 24px;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(56px, 13vw, 160px);
+  line-height: 0.92;
+  margin: 0 0 32px;
+  letter-spacing: -0.01em;
+}
+
+.hero-sub {
+  max-width: 520px;
+  font-size: 18px;
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.scroll-cue {
+  margin-top: 64px;
+  font-size: 13px;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+.scroll-cue span { display: inline-block; margin-left: 4px; }
+
+.section {
+  padding: 8vw 6vw;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 8px 24px;
+  align-items: start;
+  margin-bottom: 48px;
+}
+
+.section-num {
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--accent);
+  padding-top: 6px;
+}
+
+.section-head h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 44px);
+  margin: 0;
+  grid-column: 2;
+}
+
+.section-note {
+  grid-column: 2;
+  color: var(--text-dim);
+  max-width: 560px;
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+
+.combo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.combo-card {
+  background: var(--bg);
+  padding: 32px;
+}
+
+.combo-demo {
+  font-size: 40px;
+  margin: 0 0 8px;
+  line-height: 1.1;
+}
+
+.combo-demo-sub {
+  font-size: 16px;
+  color: var(--text-dim);
+  margin: 0 0 24px;
+}
+
+.combo-label {
+  font-size: 13px;
+  color: var(--accent);
+  margin: 0 0 8px;
+  letter-spacing: 0.02em;
+}
+
+.combo-why {
+  font-size: 14px;
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.anatomy {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin-bottom: 48px;
+}
+.anatomy .glyph {
+  font-family: 'Playfair Display', serif;
+  font-size: 220px;
+  fill: var(--text);
+}
+.anatomy .guide {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.anatomy .guide-label {
+  font-size: 12px;
+  fill: var(--text-dim);
+  font-family: var(--sans);
+}
+.anatomy .callout-line {
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.anatomy .callout-dot { fill: var(--accent); }
+.anatomy .callout-label {
+  font-size: 14px;
+  fill: var(--accent);
+  font-family: var(--sans);
+}
+
+.glossary-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px 32px;
+  margin: 0;
+}
+.glossary-list dt {
+  font-family: var(--serif);
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.glossary-list dd {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.link-card {
+  background: var(--bg);
+  padding: 24px;
+  text-decoration: none;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background 0.15s ease;
+}
+.link-card:hover { background: var(--bg-raised); }
+.link-name { font-family: var(--serif); font-size: 18px; }
+.link-desc { font-size: 13px; color: var(--text-dim); }
+
+.tips-list {
+  max-width: 640px;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: tip;
+  margin: 0;
+}
+.tips-list li {
+  counter-increment: tip;
+  padding: 20px 0 20px 48px;
+  position: relative;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+.tips-list li:last-child { border-bottom: 1px solid var(--line); }
+.tips-list li::before {
+  content: counter(tip, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  font-family: var(--serif);
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.specimen-tool {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.specimen-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.specimen-controls label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  margin-top: 16px;
+}
+.specimen-controls input,
+.specimen-controls select {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: var(--sans);
+  border-radius: 2px;
+}
+.specimen-controls button {
+  margin-top: 24px;
+  padding: 14px 20px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.specimen-controls button:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--bg);
+}
+.specimen-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+#downloadBtn { margin-top: 12px; }
+
+.specimen-preview {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.specimen-preview canvas {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+}
+
+.site-footer {
+  padding: 6vw;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.footer-teaser {
+  font-family: var(--serif);
+  color: var(--accent);
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .section-head { grid-template-columns: 1fr; }
+  .section-head h2, .section-note { grid-column: 1; }
+  .specimen-tool { grid-template-columns: 1fr; }
+}
